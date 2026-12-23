@@ -4,12 +4,26 @@ const fs = require('fs');
 const path = require('path');
 const { WebSocketServer } = require('ws');
 
-const page = fs.readFileSync(path.join(__dirname, 'index.html'));
+// Что можно открыть по ссылке: [файл рядом с сервером, тип]
+const FILES = {
+  '/': ['index.html', 'text/html; charset=utf-8'],
+  '/index.html': ['index.html', 'text/html; charset=utf-8'],
+  '/manifest.json': ['manifest.json', 'application/manifest+json; charset=utf-8'],
+  '/sw.js': ['sw.js', 'text/javascript; charset=utf-8'],
+  '/icon-192.png': ['icon-192.png', 'image/png'],
+  '/icon-512.png': ['icon-512.png', 'image/png'],
+  // Появится после сборки APK: убирает адресную строку в приложении
+  '/.well-known/assetlinks.json': ['assetlinks.json', 'application/json']
+};
 const server = http.createServer((req, res) => {
   const url = req.url.split('?')[0];
-  if (url !== '/' && url !== '/index.html') { res.writeHead(404); return res.end(); }
-  res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
-  res.end(page);
+  const file = Object.hasOwn(FILES, url) && FILES[url];
+  if (!file) { res.writeHead(404); return res.end(); }
+  fs.readFile(path.join(__dirname, file[0]), (err, data) => {
+    if (err) { res.writeHead(404); return res.end(); }
+    res.writeHead(200, { 'Content-Type': file[1], 'Cache-Control': 'no-cache' });
+    res.end(data);
+  });
 });
 
 const rooms = new Map();           // "карта:режим" -> список комнат

@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.onrender.kubostrel_1ctt.twa",
+        "sha256_cert_fingerprints": ["C7:4E:31:03:F7:20:2D:68:5B:F7:E6:72:D4:41:D2:32:0B:5E:31:38:41:28:7C:62:57:41:5E:BF:33:8C:76:83"]
+      }
+    }]
